@@ -20,7 +20,7 @@ test = ["pytest>=8,<10"]
 gemini = ["google-genai>=1.52,<3"]
 
 [tool.setuptools.packages.find]
-include = ["app*", "agent*"]
+include = ["app*", "agent*", "checker*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
