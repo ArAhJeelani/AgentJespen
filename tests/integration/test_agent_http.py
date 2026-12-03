@@ -1,14 +1,11 @@
 import asyncio
 import json
 import os
-import socket
 from pathlib import Path
-from threading import Event, Thread
 from uuid import UUID, uuid4
 
 import httpx
 import pytest
-import uvicorn
 from sqlalchemy import text
 
 from agent.config import Limits
@@ -17,32 +14,6 @@ from agent.history import History
 from agent.payment_client import PaymentClient
 from agent.provider import Call, Turn
 from agent.runner import Execution, Intent, run
-from app.main import create_app
-
-
-@pytest.fixture
-def simulator(engine):
-    ready = Event()
-
-    class Server(uvicorn.Server):
-        async def startup(self, sockets=None):
-            await super().startup(sockets)
-            ready.set()
-
-    with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 0))
-        url = f"http://127.0.0.1:{listener.getsockname()[1]}"
-        server = Server(uvicorn.Config(create_app(engine), access_log=False, log_level="warning",
-                                       loop="asyncio", http="h11", ws="none"))
-        thread = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
-        thread.start()
-        try:
-            assert ready.wait(5) and server.started
-            yield url
-        finally:
-            server.should_exit = True
-            thread.join(5)
-            assert not thread.is_alive()
 
 
 def prepare(simulator):
