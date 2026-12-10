@@ -4,6 +4,7 @@ COPY pyproject.toml alembic.ini ./
 COPY app app
 COPY agent agent
 COPY checker checker
+COPY experiments experiments
 COPY alembic alembic
 COPY tests tests
 RUN pip install --no-cache-dir '.[test]'
