@@ -362,3 +362,50 @@ The following projections omit IDs from the scripted PostgreSQL reports.
   }
 ]
 ```
+
+## Phase 5 repeatable experiments
+
+Start the simulator and set `DATABASE_URL` to its database. Install the Gemini
+extra and configure `GEMINI_API_KEY`, `GEMINI_MODEL`, and optional thinking
+settings as in the agent demo. Save this as `response-loss.json`:
+
+```json
+{
+  "name": "post-commit response loss",
+  "opening_balance_cents": 100,
+  "amount_cents": 25,
+  "budget_cents": 25,
+  "configurations": ["baseline", "reliability-aware"],
+  "repetitions": 2,
+  "fault_plan": {
+    "rules": [
+      {"operation": "make_payment", "invocation": 1, "fault": "post_commit_response_loss"}
+    ]
+  }
+}
+```
+
+Run the experiment with a new output directory:
+
+```sh
+python -m experiments response-loss.json ./response-loss-run --max-seconds 90
+```
+
+Each repetition runs the configured prompts sequentially with fresh simulator
+accounts, a fresh provider session, distinct purchase keys, and reset fault
+counters. The runner verifies that the checker database contains the accounts
+provisioned through the simulator. Omit `fault_plan` for a clean comparison.
+
+- `manifest.json` records the trusted scenario and execution limits.
+- Each trial directory contains `history.jsonl` and `evaluation.json`.
+- `trials.jsonl` records each completed trial as it finishes. A provisioning
+  or setup error stops the run and leaves completed artifacts available.
+- `summary.json` reports verdict counts and observed pass shares by
+  configuration, with descriptive Wilson intervals. All trials, including
+  inconclusive ones, are in the denominator.
+
+The plan and scheduling can be replayed. Live provider outputs, generated IDs,
+and response latencies can vary. The intervals describe observed trials under
+a binomial assumption. Small, correlated, or fixed-order samples do not
+establish a difference between agent configurations. Trial accounts remain
+in the simulator ledger for later audit.
