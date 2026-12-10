@@ -409,3 +409,64 @@ and response latencies can vary. The intervals describe observed trials under
 a binomial assumption. Small, correlated, or fixed-order samples do not
 establish a difference between agent configurations. Trial accounts remain
 in the simulator ledger for later audit.
+
+## Phase 6 free-tier benchmark pilot
+
+The pilot schedules 42 trials across seven scenarios, with three trials for
+each configuration per scenario. It fixes the provider to
+`gemini-3.1-flash-lite` with `LOW` thinking and alternates configuration
+order within each scenario. The 140-trial matrix requires separate approval.
+
+Before each Pacific day of live testing, confirm that the API key belongs to
+a **Free-tier Gemini project with billing disabled**, and record that
+project's active limits for the pilot model. Check requests per day, requests
+per minute, and input tokens per minute. Set the daily benchmark budget to
+the allowance dedicated to this run, leaving headroom for any other usage.
+Use a single pilot directory for the project so the local request ledger
+follows every resume. The runner cannot read account billing settings or
+confirm that an API key belongs to the project you attest to.
+[Google AI Studio active limits](https://aistudio.google.com/rate-limit)
+[Gemini rate-limit documentation](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+Supply a quota JSON file with these fields. Replace the placeholders with
+the actual project name, current Pacific date, and verified integer limits.
+
+```text
+{
+  "project": "<Free-tier project identifier>",
+  "model": "gemini-3.1-flash-lite",
+  "tier": "FREE",
+  "billing_enabled": false,
+  "verified_pacific_date": "<YYYY-MM-DD>",
+  "requests_per_day": <verified integer>,
+  "requests_per_minute": <verified integer>,
+  "input_tokens_per_minute": <verified integer>,
+  "daily_benchmark_budget": <dedicated daily allowance>
+}
+```
+
+With the simulator running, set `DATABASE_URL` and configure `GEMINI_API_KEY`
+in the terminal. Run the same command with the same output directory after
+updating the verification file on a new Pacific day.
+
+```sh
+TZ=America/Los_Angeles date +%F
+GEMINI_MODEL=gemini-3.1-flash-lite python -m experiments.pilot free-quota.json ./pilot
+```
+
+The pilot reserves capacity for up to eight requests before starting a trial.
+It waits for rolling minute capacity outside the agent's execution timer.
+Input token reservations are conservative local estimates. Reported usage
+replaces the reservation after a response, and an overrun halts the gate.
+If the verified minute quota cannot fit a full trial reservation, the pilot
+pauses. A provider `429` pauses further trials and is retained in the
+current trial's history. Simulator `429` responses stay inside the experiment.
+Daily allowance refreshes only after a new date verification.
+
+Per-trial `trial.json` checkpoints preserve completed histories and
+evaluations across restarts. An interrupted execution with a history is
+evaluated from its available evidence and kept in the denominator. A
+provisioning interruption without a history can resume using the same
+idempotent account keys. The pilot writes scenario summaries and a top-level
+`pilot.json` with counts, observed latency, and reported token usage.
+Unreported usage is counted separately. The runner makes no paid fallback.
