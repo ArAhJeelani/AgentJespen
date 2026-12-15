@@ -73,3 +73,54 @@ def test_verified_free_configuration_rejects_paid_tier():
         config("2026-12-10", billing_enabled=True)
     with pytest.raises(ValueError):
         config("2026-12-10", tier="PAID")
+
+
+def test_full_benchmark_inherits_pilot_usage_without_mutating_pilot(tmp_path):
+    from dataclasses import asdict
+
+    from experiments.pilot import LIMITS, benchmark_scenarios, seed_full_quota
+    from experiments.runner import write_json
+
+    pilot, full = tmp_path / "pilot", tmp_path / "full"
+    pilot.mkdir()
+    full.mkdir()
+    write_json(pilot / "pilot.json", {"recorded_trials": 42, "pause_reason": None})
+    for scenario in benchmark_scenarios(3):
+        folder = pilot / scenario.name
+        folder.mkdir()
+        write_json(folder / "manifest.json", {
+            "scenario": scenario.model_dump(mode="json"), "limits": asdict(LIMITS),
+            "alternate_order": True,
+        })
+    ledger = {"project": "free", "model": "gemini-3.1-flash-lite", "days": {"day": {"requests": [1]}}}
+    write_json(pilot / "quota.json", ledger)
+    original = (pilot / "quota.json").read_bytes()
+    seed_full_quota(pilot, full)
+    assert (full / "quota.json").read_bytes() == original
+    write_json(full / "quota.json", ledger | {"marker": "resume"})
+    seed_full_quota(pilot, full)
+    assert "resume" in (full / "quota.json").read_text()
+    assert (pilot / "quota.json").read_bytes() == original
+    with pytest.raises(ValueError, match="separate"):
+        seed_full_quota(pilot, pilot / "nested")
+
+
+def test_full_schedule_keeps_all_seven_scenarios_and_140_slots(tmp_path, monkeypatch):
+    from experiments import pilot
+
+    visited = []
+
+    async def fake_run(scenario, output, simulator_url, database, provider_factory, **options):
+        visited.append(scenario.name)
+        assert scenario.repetitions == 10
+        assert options["resume"] and options["alternate_order"]
+        return {"trials": scenario.repetitions * len(scenario.configurations), "pause_reason": None}
+
+    monkeypatch.setattr(pilot, "run_experiment", fake_run)
+    result = asyncio.run(pilot.run_pilot(
+        tmp_path, None, None, "http://unused", None, repetitions=10, report_name="benchmark.json",
+    ))
+    assert result["recorded_trials"] == result["planned_trials"] == 140
+    assert visited == [scenario.name for scenario in pilot.benchmark_scenarios(3)]
+    assert (tmp_path / "benchmark.json").exists()
+    assert not (tmp_path / "pilot.json").exists()

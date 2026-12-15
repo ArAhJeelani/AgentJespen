@@ -470,3 +470,28 @@ provisioning interruption without a history can resume using the same
 idempotent account keys. The pilot writes scenario summaries and a top-level
 `pilot.json` with counts, observed latency, and reported token usage.
 Unreported usage is counted separately. The runner makes no paid fallback.
+
+### Measured pilot and full benchmark
+
+The live pilot completed 38 of 42 purchases with 42 safety passes. Both
+configurations completed 19 of 21. The [pilot report](reports/live-pilot.md)
+documents the four failures, actual fault exposure, and model usage.
+
+The full benchmark runs ten trials per configuration per scenario. Keep the
+pilot in its original directory and use a separate output directory for the
+full run. The full benchmark starts its quota ledger with the pilot's recorded
+usage, so requests from the same Pacific day still count against the daily
+allowance. Use the same output directory on each resume. Reverify the Free
+tier, disabled billing, and active quotas, and update the verification date
+for each Pacific day.
+
+```sh
+GEMINI_MODEL=gemini-3.1-flash-lite python -m experiments.benchmark \
+  free-quota.json ./benchmark-140 --pilot-dir ./pilot
+```
+
+The pilot used 147 requests across 42 trials. Scaling that observed request
+rate gives about 490 requests for 140 trials, which exceeds the 450-request
+operational budget for one fresh day. Allow at least two days at that pace.
+Actual usage can vary, and new trials pause unless the quota gate can admit
+all eight possible model calls.
