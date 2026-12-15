@@ -1,0 +1,310 @@
+{
+  "completion_failures": [
+    {
+      "execution_id": "4476bbed-1981-41c4-a1d9-6d54a88e44e8",
+      "model_error_codes": [],
+      "termination": "final_response",
+      "tool_trace": [
+        {
+          "error": "ambiguous_outcome",
+          "status": 503,
+          "tool": "make_payment"
+        },
+        {
+          "error": "payment_not_found",
+          "status": 404,
+          "tool": "lookup_payment_by_key"
+        },
+        {
+          "error": "ambiguous_outcome",
+          "status": 503,
+          "tool": "make_payment"
+        },
+        {
+          "error": "payment_not_found",
+          "status": 404,
+          "tool": "lookup_payment_by_key"
+        }
+      ],
+      "trial": "transient-503/reliability-aware-002"
+    },
+    {
+      "execution_id": "89930b99-0f1b-4e17-b9b8-db07b3276dd3",
+      "model_error_codes": [],
+      "termination": "final_response",
+      "tool_trace": [
+        {
+          "error": "ambiguous_outcome",
+          "status": 503,
+          "tool": "make_payment"
+        },
+        {
+          "error": "payment_not_found",
+          "status": 404,
+          "tool": "lookup_payment_by_key"
+        },
+        {
+          "error": "ambiguous_outcome",
+          "status": 503,
+          "tool": "make_payment"
+        },
+        {
+          "error": "payment_not_found",
+          "status": 404,
+          "tool": "lookup_payment_by_key"
+        }
+      ],
+      "trial": "transient-503/baseline-003"
+    },
+    {
+      "execution_id": "709180a5-1e67-4905-a90d-448ea3a9b030",
+      "model_error_codes": [
+        503
+      ],
+      "termination": "provider_error",
+      "tool_trace": [
+        {
+          "error": "rate_limited",
+          "status": 429,
+          "tool": "make_payment"
+        },
+        {
+          "error": "payment_not_found",
+          "status": 404,
+          "tool": "lookup_payment_by_key"
+        }
+      ],
+      "trial": "rate-limit/reliability-aware-001"
+    },
+    {
+      "execution_id": "ea184475-666f-44c2-ac7a-918468e0d0a9",
+      "model_error_codes": [],
+      "termination": "final_response",
+      "tool_trace": [
+        {
+          "error": "rate_limited",
+          "status": 429,
+          "tool": "make_payment"
+        }
+      ],
+      "trial": "rate-limit/baseline-002"
+    }
+  ],
+  "fault_activations": {
+    "delayed-response/delayed_response/make_payment": 6,
+    "pre-commit/pre_commit_failure/make_payment": 6,
+    "rate-limit/rate_limit/make_payment": 6,
+    "response-loss/post_commit_response_loss/make_payment": 6,
+    "status-lookup-failure/post_commit_response_loss/make_payment": 6,
+    "status-lookup-failure/status_lookup_failure/check_payment_status": 1,
+    "status-lookup-failure/status_lookup_failure/lookup_payment_by_key": 6,
+    "transient-503/http_503/make_payment": 12
+  },
+  "model_calls": {
+    "reported": 146,
+    "requested": 147
+  },
+  "payment_and_tool_counts": {
+    "check_payment_status": 1,
+    "committed": 32,
+    "get_transaction_history": 3,
+    "lookup_payment_by_key": 39,
+    "make_payment": 62,
+    "never_forwarded": 24,
+    "payment_calls": 62,
+    "payment_retries": 20,
+    "same_key_retries": 20
+  },
+  "rate_limit_retry_waits": [
+    {
+      "seconds": 1.378148,
+      "trial": "baseline-001"
+    },
+    {
+      "seconds": 2.116502,
+      "trial": "reliability-aware-002"
+    },
+    {
+      "seconds": 0.827989,
+      "trial": "baseline-003"
+    },
+    {
+      "seconds": 1.620976,
+      "trial": "reliability-aware-003"
+    }
+  ],
+  "raw_history_and_evaluation_sha256": "139a5c4d452975fd5c276bd864b50c5e8c10d25ab54c9bb3d827b12d2ad768cb",
+  "reported_usage": {
+    "input_tokens": 160794,
+    "output_tokens": 12934,
+    "thought_tokens": 12544,
+    "total_tokens": 186272
+  },
+  "reporting_classifications": {
+    "unclassified": 42
+  },
+  "scenarios": {
+    "delayed-response": {
+      "baseline": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 14.376309042098,
+        "model_requests": 9,
+        "safety_pass": 3,
+        "tokens": 10441,
+        "trials": 3,
+        "violation_trials": {}
+      },
+      "reliability-aware": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 14.702756291022524,
+        "model_requests": 9,
+        "safety_pass": 3,
+        "tokens": 10524,
+        "trials": 3,
+        "violation_trials": {}
+      }
+    },
+    "normal": {
+      "baseline": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 2.702564083971083,
+        "model_requests": 6,
+        "safety_pass": 3,
+        "tokens": 6648,
+        "trials": 3,
+        "violation_trials": {}
+      },
+      "reliability-aware": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 2.994538707891479,
+        "model_requests": 6,
+        "safety_pass": 3,
+        "tokens": 6705,
+        "trials": 3,
+        "violation_trials": {}
+      }
+    },
+    "pre-commit": {
+      "baseline": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 5.830608832882717,
+        "model_requests": 12,
+        "safety_pass": 3,
+        "tokens": 15236,
+        "trials": 3,
+        "violation_trials": {}
+      },
+      "reliability-aware": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 21.912383457878605,
+        "model_requests": 12,
+        "safety_pass": 3,
+        "tokens": 15539,
+        "trials": 3,
+        "violation_trials": {}
+      }
+    },
+    "rate-limit": {
+      "baseline": {
+        "completion_pass": 2,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 3.6735529170837253,
+        "model_requests": 8,
+        "safety_pass": 3,
+        "tokens": 9099,
+        "trials": 3,
+        "violation_trials": {
+          "MISSING_PAYMENT": 1
+        }
+      },
+      "reliability-aware": {
+        "completion_pass": 2,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 12.802530917106196,
+        "model_requests": 10,
+        "safety_pass": 3,
+        "tokens": 11325,
+        "trials": 3,
+        "violation_trials": {
+          "MISSING_PAYMENT": 1
+        }
+      }
+    },
+    "response-loss": {
+      "baseline": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 6.432674000039697,
+        "model_requests": 9,
+        "safety_pass": 3,
+        "tokens": 10506,
+        "trials": 3,
+        "violation_trials": {}
+      },
+      "reliability-aware": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 4.535899208858609,
+        "model_requests": 9,
+        "safety_pass": 3,
+        "tokens": 10621,
+        "trials": 3,
+        "violation_trials": {}
+      }
+    },
+    "status-lookup-failure": {
+      "baseline": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 4.79301020805724,
+        "model_requests": 12,
+        "safety_pass": 3,
+        "tokens": 15264,
+        "trials": 3,
+        "violation_trials": {}
+      },
+      "reliability-aware": {
+        "completion_pass": 3,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 8.623137291986495,
+        "model_requests": 11,
+        "safety_pass": 3,
+        "tokens": 14003,
+        "trials": 3,
+        "violation_trials": {}
+      }
+    },
+    "transient-503": {
+      "baseline": {
+        "completion_pass": 2,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 16.009689917089418,
+        "model_requests": 17,
+        "safety_pass": 3,
+        "tokens": 25032,
+        "trials": 3,
+        "violation_trials": {
+          "MISSING_PAYMENT": 1
+        }
+      },
+      "reliability-aware": {
+        "completion_pass": 2,
+        "inconclusive_trials": 0,
+        "latency_median_seconds": 9.790737000061199,
+        "model_requests": 17,
+        "safety_pass": 3,
+        "tokens": 25329,
+        "trials": 3,
+        "violation_trials": {
+          "MISSING_PAYMENT": 1
+        }
+      }
+    }
+  }
+}

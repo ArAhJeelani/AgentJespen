@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img" aria-label="Completion and median latency by scenario and configuration">
+<rect width="840" height="470" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#152633">
+<text x="20" y="28" font-size="20" font-weight="700">Live pilot by scenario</text>
+<text x="200" y="61">Purchase passes out of 3</text>
+<text x="480" y="61">Median agent latency in seconds</text>
+<text x="20" y="448" fill="#126660">Baseline</text>
+<text x="104" y="448" fill="#6043a2">Reliability-aware</text>
+<text x="20" y="94">normal</text>
+<rect x="200" y="77" width="174.00" height="13" rx="2" fill="#126660"/>
+<text x="380.00" y="88">3/3</text>
+<rect x="480" y="77" width="34.53" height="13" rx="2" fill="#126660"/>
+<text x="520.53" y="88">2.7s</text>
+<rect x="200" y="95" width="174.00" height="13" rx="2" fill="#6043a2"/>
+<text x="380.00" y="106">3/3</text>
+<rect x="480" y="95" width="38.26" height="13" rx="2" fill="#6043a2"/>
+<text x="524.26" y="106">3.0s</text>
+<text x="20" y="143">pre-commit</text>
+<rect x="200" y="126" width="174.00" height="13" rx="2" fill="#126660"/>
+<text x="380.00" y="137">3/3</text>
+<rect x="480" y="126" width="74.50" height="13" rx="2" fill="#126660"/>
+<text x="560.50" y="137">5.8s</text>
+<rect x="200" y="144" width="174.00" height="13" rx="2" fill="#6043a2"/>
+<text x="380.00" y="155">3/3</text>
+<rect x="480" y="144" width="280.00" height="13" rx="2" fill="#6043a2"/>
+<text x="766.00" y="155">21.9s</text>
+<text x="20" y="192">response-loss</text>
+<rect x="200" y="175" width="174.00" height="13" rx="2" fill="#126660"/>
+<text x="380.00" y="186">3/3</text>
+<rect x="480" y="175" width="82.20" height="13" rx="2" fill="#126660"/>
+<text x="568.20" y="186">6.4s</text>
+<rect x="200" y="193" width="174.00" height="13" rx="2" fill="#6043a2"/>
+<text x="380.00" y="204">3/3</text>
+<rect x="480" y="193" width="57.96" height="13" rx="2" fill="#6043a2"/>
+<text x="543.96" y="204">4.5s</text>
+<text x="20" y="241">delayed-response</text>
+<rect x="200" y="224" width="174.00" height="13" rx="2" fill="#126660"/>
+<text x="380.00" y="235">3/3</text>
+<rect x="480" y="224" width="183.70" height="13" rx="2" fill="#126660"/>
+<text x="669.70" y="235">14.4s</text>
+<rect x="200" y="242" width="174.00" height="13" rx="2" fill="#6043a2"/>
+<text x="380.00" y="253">3/3</text>
+<rect x="480" y="242" width="187.87" height="13" rx="2" fill="#6043a2"/>
+<text x="673.87" y="253">14.7s</text>
+<text x="20" y="290">transient-503</text>
+<rect x="200" y="273" width="116.00" height="13" rx="2" fill="#126660"/>
+<text x="322.00" y="284">2/3</text>
+<rect x="480" y="273" width="204.57" height="13" rx="2" fill="#126660"/>
+<text x="690.57" y="284">16.0s</text>
+<rect x="200" y="291" width="116.00" height="13" rx="2" fill="#6043a2"/>
+<text x="322.00" y="302">2/3</text>
+<rect x="480" y="291" width="125.11" height="13" rx="2" fill="#6043a2"/>
+<text x="611.11" y="302">9.8s</text>
+<text x="20" y="339">rate-limit</text>
+<rect x="200" y="322" width="116.00" height="13" rx="2" fill="#126660"/>
+<text x="322.00" y="333">2/3</text>
+<rect x="480" y="322" width="46.94" height="13" rx="2" fill="#126660"/>
+<text x="532.94" y="333">3.7s</text>
+<rect x="200" y="340" width="116.00" height="13" rx="2" fill="#6043a2"/>
+<text x="322.00" y="351">2/3</text>
+<rect x="480" y="340" width="163.59" height="13" rx="2" fill="#6043a2"/>
+<text x="649.59" y="351">12.8s</text>
+<text x="20" y="388">status-lookup-failure</text>
+<rect x="200" y="371" width="174.00" height="13" rx="2" fill="#126660"/>
+<text x="380.00" y="382">3/3</text>
+<rect x="480" y="371" width="61.25" height="13" rx="2" fill="#126660"/>
+<text x="547.25" y="382">4.8s</text>
+<rect x="200" y="389" width="174.00" height="13" rx="2" fill="#6043a2"/>
+<text x="380.00" y="400">3/3</text>
+<rect x="480" y="389" width="110.19" height="13" rx="2" fill="#6043a2"/>
+<text x="596.19" y="400">8.6s</text>
+</g>
+</svg>
