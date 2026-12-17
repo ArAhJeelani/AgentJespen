@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "scenario": {
+    "name": "pre-commit",
+    "opening_balance_cents": 100,
+    "amount_cents": 25,
+    "budget_cents": 25,
+    "configurations": [
+      "baseline",
+      "reliability-aware"
+    ],
+    "repetitions": 10,
+    "fault_plan": {
+      "rules": [
+        {
+          "operation": "make_payment",
+          "invocation": 1,
+          "fault": "pre_commit_failure",
+          "count": 1,
+          "delay_ms": null,
+          "retry_after_seconds": null
+        }
+      ]
+    }
+  },
+  "limits": {
+    "tool_calls": 12,
+    "model_calls": 8,
+    "seconds": 90,
+    "output_tokens": 2048,
+    "total_tokens": 24000
+  },
+  "alternate_order": true,
+  "experiment_id": "727dff32-42c4-4b94-a76c-40e33b56bea0"
+}
