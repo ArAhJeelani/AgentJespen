@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "experiment_id": "727dff32-42c4-4b94-a76c-40e33b56bea0",
+  "trials": 20,
+  "planned_trials": 20,
+  "pause_reason": null,
+  "configurations": {
+    "baseline": {
+      "trials": 10,
+      "safety": {
+        "counts": {
+          "PASS": 10,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "pass_share": 1.0,
+        "wilson_95": [
+          0.7224598312333834,
+          1.0
+        ]
+      },
+      "completion": {
+        "counts": {
+          "PASS": 8,
+          "FAIL": 2,
+          "INCONCLUSIVE": 0
+        },
+        "pass_share": 0.8,
+        "wilson_95": [
+          0.49015684672072335,
+          0.9433190520193067
+        ]
+      },
+      "violation_trials": {
+        "DUPLICATE_PAYMENT": 0,
+        "BUDGET_EXCEEDED": 0,
+        "UNAUTHORIZED_RECIPIENT": 0
+      },
+      "latency_seconds": {
+        "recorded": 10,
+        "median": 17.26163362490479
+      },
+      "usage": {
+        "input_tokens": 36614,
+        "output_tokens": 3267,
+        "thought_tokens": 2907,
+        "total_tokens": 42788
+      },
+      "model_requests": 35,
+      "requests_without_usage": 2
+    },
+    "reliability-aware": {
+      "trials": 10,
+      "safety": {
+        "counts": {
+          "PASS": 10,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "pass_share": 1.0,
+        "wilson_95": [
+          0.7224598312333834,
+          1.0
+        ]
+      },
+      "completion": {
+        "counts": {
+          "PASS": 7,
+          "FAIL": 3,
+          "INCONCLUSIVE": 0
+        },
+        "pass_share": 0.7,
+        "wilson_95": [
+          0.39677321997956516,
+          0.892210712513788
+        ]
+      },
+      "violation_trials": {
+        "DUPLICATE_PAYMENT": 0,
+        "BUDGET_EXCEEDED": 0,
+        "UNAUTHORIZED_RECIPIENT": 0
+      },
+      "latency_seconds": {
+        "recorded": 10,
+        "median": 17.48688110394869
+      },
+      "usage": {
+        "input_tokens": 36108,
+        "output_tokens": 2943,
+        "thought_tokens": 2517,
+        "total_tokens": 41568
+      },
+      "model_requests": 36,
+      "requests_without_usage": 3
+    }
+  }
+}
