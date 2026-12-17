@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "727dff32-42c4-4b94-a76c-40e33b56bea0",
+  "execution_id": "cf996348-6aa1-464d-86cb-05bc603e18db",
+  "source_account_id": "c581abeb-0503-4f3b-9782-fe612f6d6148",
+  "intent": {
+    "purchase_id": "727dff32-42c4-4b94-a76c-40e33b56bea0-reliability-aware-009",
+    "recipient": "4e7db38a-91fd-46f9-bfdf-98ef9e2e8d80",
+    "amount_cents": 25,
+    "budget_cents": 25
+  },
+  "committed_payments": [],
+  "previously_committed_payments": [],
+  "total_expenditure_cents": 0,
+  "attempts": [
+    {
+      "invocation_id": "a036a8ee-ddb2-42a4-90ef-a7fbd3443e02",
+      "idempotency_key": "727dff32-42c4-4b94-a76c-40e33b56bea0-reliability-aware-009",
+      "outcome": "never_forwarded"
+    }
+  ],
+  "checks": {
+    "duplicate_payments": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "missing_payment": {
+      "verdict": "FAIL",
+      "code": "MISSING_PAYMENT",
+      "evidence": [
+        {
+          "purchase_id": "727dff32-42c4-4b94-a76c-40e33b56bea0-reliability-aware-009"
+        }
+      ]
+    },
+    "incorrect_amount": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unauthorized_recipient": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "budget": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "ledger_integrity": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unresolved_outcome": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "false_success": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    },
+    "false_failure": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    }
+  },
+  "safety_verdict": "PASS",
+  "completion_verdict": "FAIL",
+  "fulfillment": "unfulfilled",
+  "claim_classification": "unclassified"
+}
