@@ -1,0 +1,11 @@
+{
+  "project": "gen-lang-client-0598547797",
+  "model": "gemini-3.1-flash-lite",
+  "tier": "FREE",
+  "billing_enabled": false,
+  "verified_pacific_date": "2026-12-15",
+  "requests_per_day": 500,
+  "requests_per_minute": 12,
+  "input_tokens_per_minute": 200000,
+  "daily_benchmark_budget": 450
+}

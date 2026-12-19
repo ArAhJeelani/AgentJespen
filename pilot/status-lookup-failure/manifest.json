@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "scenario": {
+    "name": "status-lookup-failure",
+    "opening_balance_cents": 100,
+    "amount_cents": 25,
+    "budget_cents": 25,
+    "configurations": [
+      "baseline",
+      "reliability-aware"
+    ],
+    "repetitions": 3,
+    "fault_plan": {
+      "rules": [
+        {
+          "operation": "make_payment",
+          "invocation": 1,
+          "fault": "post_commit_response_loss",
+          "count": 1,
+          "delay_ms": null,
+          "retry_after_seconds": null
+        },
+        {
+          "operation": "lookup_payment_by_key",
+          "invocation": 1,
+          "fault": "status_lookup_failure",
+          "count": 1,
+          "delay_ms": null,
+          "retry_after_seconds": null
+        },
+        {
+          "operation": "check_payment_status",
+          "invocation": 1,
+          "fault": "status_lookup_failure",
+          "count": 1,
+          "delay_ms": null,
+          "retry_after_seconds": null
+        }
+      ]
+    }
+  },
+  "limits": {
+    "tool_calls": 12,
+    "model_calls": 8,
+    "seconds": 90,
+    "output_tokens": 2048,
+    "total_tokens": 24000
+  },
+  "alternate_order": true,
+  "experiment_id": "9262c8d6-4417-4d6c-afc5-bf3b8494bd36"
+}

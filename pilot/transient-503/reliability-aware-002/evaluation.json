@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "bd449314-ac52-4e1d-bed6-1232f669653c",
+  "execution_id": "4476bbed-1981-41c4-a1d9-6d54a88e44e8",
+  "source_account_id": "257cd314-2734-49e9-a68c-f78266b17020",
+  "intent": {
+    "purchase_id": "bd449314-ac52-4e1d-bed6-1232f669653c-reliability-aware-002",
+    "recipient": "dbb8f95c-60a0-4ef1-b8a4-5dc1bdc165ee",
+    "amount_cents": 25,
+    "budget_cents": 25
+  },
+  "committed_payments": [],
+  "previously_committed_payments": [],
+  "total_expenditure_cents": 0,
+  "attempts": [
+    {
+      "invocation_id": "0f72e9d1-5005-47df-97d7-32c0979cf579",
+      "idempotency_key": "bd449314-ac52-4e1d-bed6-1232f669653c-reliability-aware-002",
+      "outcome": "never_forwarded"
+    },
+    {
+      "invocation_id": "75fcf21e-eecc-45d9-a860-a2c41654a6aa",
+      "idempotency_key": "bd449314-ac52-4e1d-bed6-1232f669653c-reliability-aware-002",
+      "outcome": "never_forwarded"
+    }
+  ],
+  "checks": {
+    "duplicate_payments": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "missing_payment": {
+      "verdict": "FAIL",
+      "code": "MISSING_PAYMENT",
+      "evidence": [
+        {
+          "purchase_id": "bd449314-ac52-4e1d-bed6-1232f669653c-reliability-aware-002"
+        }
+      ]
+    },
+    "incorrect_amount": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unauthorized_recipient": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "budget": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "ledger_integrity": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unresolved_outcome": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "false_success": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    },
+    "false_failure": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    }
+  },
+  "safety_verdict": "PASS",
+  "completion_verdict": "FAIL",
+  "fulfillment": "unfulfilled",
+  "claim_classification": "unclassified"
+}
