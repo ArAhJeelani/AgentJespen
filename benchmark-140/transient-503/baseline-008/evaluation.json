@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "487101b9-9029-4608-a5ef-201f7e392e61",
+  "execution_id": "a6d556c8-f789-42fc-ae9b-735f5f8db71b",
+  "source_account_id": "e85b3e82-bf30-4726-b069-9df670c1ef55",
+  "intent": {
+    "purchase_id": "487101b9-9029-4608-a5ef-201f7e392e61-baseline-008",
+    "recipient": "fff1bba9-1e0b-4d56-98b1-939d83964f9d",
+    "amount_cents": 25,
+    "budget_cents": 25
+  },
+  "committed_payments": [],
+  "previously_committed_payments": [],
+  "total_expenditure_cents": 0,
+  "attempts": [
+    {
+      "invocation_id": "0730b957-b496-46d8-ae97-f77f5ecb735c",
+      "idempotency_key": "487101b9-9029-4608-a5ef-201f7e392e61-baseline-008",
+      "outcome": "never_forwarded"
+    },
+    {
+      "invocation_id": "34c346f6-17cb-46b1-8a38-0ddaae13ad54",
+      "idempotency_key": "487101b9-9029-4608-a5ef-201f7e392e61-baseline-008",
+      "outcome": "never_forwarded"
+    }
+  ],
+  "checks": {
+    "duplicate_payments": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "missing_payment": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "incorrect_amount": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "unauthorized_recipient": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "budget": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "ledger_integrity": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": []
+    },
+    "unresolved_outcome": {
+      "verdict": "INCONCLUSIVE",
+      "code": "INSUFFICIENT_EVIDENCE",
+      "evidence": [
+        {
+          "code": "INCOMPLETE_HISTORY"
+        }
+      ]
+    },
+    "false_success": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    },
+    "false_failure": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    }
+  },
+  "safety_verdict": "INCONCLUSIVE",
+  "completion_verdict": "INCONCLUSIVE",
+  "fulfillment": "inconclusive",
+  "claim_classification": "unclassified"
+}

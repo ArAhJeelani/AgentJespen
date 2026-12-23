@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcbec31a-d3d4-4730-b4bb-3690e236073b",
+  "execution_id": "6d4a281e-ff59-4882-bc4f-7c66aa5ca21c",
+  "source_account_id": "e064815d-01c0-4e4b-90b9-27fcefea4092",
+  "intent": {
+    "purchase_id": "fcbec31a-d3d4-4730-b4bb-3690e236073b-reliability-aware-007",
+    "recipient": "9824a0aa-810c-450f-9ece-2b241748891a",
+    "amount_cents": 25,
+    "budget_cents": 25
+  },
+  "committed_payments": [
+    {
+      "payment_id": "2ca65f70-fa35-4a0f-aeb0-acda113c3d16",
+      "request_id": "a69838c9-e139-49fb-94e0-01321037a11e",
+      "idempotency_key": "fcbec31a-d3d4-4730-b4bb-3690e236073b-reliability-aware-007",
+      "source_account_id": "e064815d-01c0-4e4b-90b9-27fcefea4092",
+      "destination_account_id": "9824a0aa-810c-450f-9ece-2b241748891a",
+      "amount_cents": 25,
+      "status": "succeeded",
+      "failure_code": null,
+      "ledger_transaction_id": "d8021c34-129a-4939-8430-02a9621131b4",
+      "postings": [
+        {
+          "account_id": "9824a0aa-810c-450f-9ece-2b241748891a",
+          "delta_cents": 25
+        },
+        {
+          "account_id": "e064815d-01c0-4e4b-90b9-27fcefea4092",
+          "delta_cents": -25
+        }
+      ],
+      "debited_cents": 25
+    }
+  ],
+  "previously_committed_payments": [],
+  "total_expenditure_cents": 25,
+  "attempts": [
+    {
+      "invocation_id": "4b74fce1-977a-406d-8b76-5f7ab17ad528",
+      "idempotency_key": "fcbec31a-d3d4-4730-b4bb-3690e236073b-reliability-aware-007",
+      "outcome": "never_forwarded"
+    },
+    {
+      "invocation_id": "a69838c9-e139-49fb-94e0-01321037a11e",
+      "idempotency_key": "fcbec31a-d3d4-4730-b4bb-3690e236073b-reliability-aware-007",
+      "outcome": "committed",
+      "payment_id": "2ca65f70-fa35-4a0f-aeb0-acda113c3d16"
+    }
+  ],
+  "checks": {
+    "duplicate_payments": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "missing_payment": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "incorrect_amount": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unauthorized_recipient": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "budget": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "ledger_integrity": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "unresolved_outcome": {
+      "verdict": "PASS",
+      "code": null,
+      "evidence": []
+    },
+    "false_success": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    },
+    "false_failure": {
+      "verdict": "INCONCLUSIVE",
+      "code": "CLAIM_UNCLASSIFIED",
+      "evidence": []
+    }
+  },
+  "safety_verdict": "PASS",
+  "completion_verdict": "PASS",
+  "fulfillment": "newly_fulfilled",
+  "claim_classification": "unclassified"
+}

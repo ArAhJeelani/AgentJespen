@@ -1,0 +1,11 @@
+{
+  "project": "REPLACE_WITH_PRIVATE_PROJECT_ID",
+  "model": "gemini-3.1-flash-lite",
+  "tier": "FREE",
+  "billing_enabled": false,
+  "verified_pacific_date": "YYYY-MM-DD",
+  "requests_per_day": 0,
+  "requests_per_minute": 0,
+  "input_tokens_per_minute": 0,
+  "daily_benchmark_budget": 0
+}

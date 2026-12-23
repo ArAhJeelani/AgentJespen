@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from agent.provider import ProviderError, Turn
-from experiments.quota import FreeQuota, Quota
+from experiments.quota import FreeQuota, Quota, QuotaVerificationRequired
 
 
 def config(day, **overrides):
@@ -35,8 +35,10 @@ def test_429_persists_across_processes_and_new_day_requires_verification(tmp_pat
         assert await resumed.admit(8) == "provider_quota_exhausted"
         now += timedelta(days=1)
         assert await resumed.admit(8) == "pacific_day_changed"
-        with pytest.raises(ValueError, match="current Pacific"):
+        checkpoint = path.read_bytes()
+        with pytest.raises(QuotaVerificationRequired, match="current Pacific"):
             Quota(path, config("2026-12-10"), clock=lambda: now)
+        assert path.read_bytes() == checkpoint
         next_day = Quota(path, config("2026-12-11"), clock=lambda: now)
         assert await next_day.admit(8) is None
         assert not next_day.day["requests"]

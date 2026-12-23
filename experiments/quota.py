@@ -17,6 +17,10 @@ Positive = Annotated[int, Field(strict=True, gt=0)]
 MODEL = "gemini-3.1-flash-lite"
 
 
+class QuotaVerificationRequired(ValueError):
+    """The attestation does not cover the current Pacific day."""
+
+
 class FreeQuota(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -53,7 +57,7 @@ class Quota:
         if self.day["snapshot"] != snapshot:
             raise ValueError("Same-day quota configuration changed")
         if not self.verification_current():
-            raise ValueError("Verify the project quota for the current Pacific date")
+            raise QuotaVerificationRequired("Verify the project quota for the current Pacific date")
         self.save()
 
     def verification_current(self) -> bool:

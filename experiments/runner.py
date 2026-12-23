@@ -96,6 +96,44 @@ async def run_trial(
                 await run(provider, client, execution, history, limits)
 
 
+def validate_resume(output: Path, scenario: Scenario) -> None:
+    """Reject inconsistent checkpoints before rebuilding any output files."""
+    slots = {
+        f"{configuration}-{repetition:03}": (configuration, repetition)
+        for repetition in range(1, scenario.repetitions + 1)
+        for configuration in scenario.configurations
+    }
+    for trial, (configuration, repetition) in slots.items():
+        folder = output / trial
+        checkpoint = folder / "trial.json"
+        if (folder / "evaluation.json").exists() and not (folder / "history.jsonl").exists():
+            raise ValueError("Evaluation has no trial history")
+        if checkpoint.exists():
+            row = json.loads(checkpoint.read_text())
+            if (row["trial"], row["configuration"], row["repetition"]) != (
+                trial, configuration, repetition
+            ) or not (folder / "history.jsonl").exists() or not (folder / "evaluation.json").exists():
+                raise ValueError("Incomplete or inconsistent trial checkpoint")
+
+    index = output / "trials.jsonl"
+    if not index.exists():
+        return
+    seen = set()
+    for line in index.read_text().splitlines():
+        row = json.loads(line)
+        trial = row["trial"]
+        if trial not in slots or trial in seen or (row["configuration"], row["repetition"]) != slots[trial]:
+            raise ValueError("Inconsistent trial index")
+        seen.add(trial)
+        folder = output / trial
+        checkpoint = folder / "trial.json"
+        if checkpoint.exists():
+            if json.loads(checkpoint.read_text()) != row:
+                raise ValueError("Trial index differs from checkpoint")
+        elif not (folder / "history.jsonl").exists():
+            raise ValueError("Indexed trial has no checkpoint or history")
+
+
 async def run_experiment(
     scenario: Scenario,
     output: Path,
@@ -119,6 +157,7 @@ async def run_experiment(
         experiment_id = UUID(manifest.pop("experiment_id"))
         if manifest != expected:
             raise ValueError("Experiment configuration changed since checkpoint")
+        validate_resume(output, scenario)
     else:
         output.mkdir(exist_ok=resume)
         if any(path.name != "manifest.tmp" for path in output.iterdir()):

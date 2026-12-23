@@ -17,7 +17,7 @@ from agent.config import Limits
 from agent.faults import FaultPlan, FaultRule
 from agent.provider import Provider
 from app.db import postgres_engine
-from experiments.quota import MODEL, FreeQuota, Quota
+from experiments.quota import MODEL, FreeQuota, Quota, QuotaVerificationRequired
 from experiments.runner import run_experiment, write_json
 from experiments.scenario import Scenario
 
@@ -154,6 +154,9 @@ def main(*, full=False):
                 ))
         finally:
             database.dispose()
+    except QuotaVerificationRequired:
+        parser.exit(2, "Benchmark stopped. Verify the Free-tier project, disabled billing, and quotas "
+                    "for the current Pacific date before updating the quota attestation.\n")
     except (KeyError, ValueError, OSError, ImportError, httpx.HTTPError, SQLAlchemyError) as exc:
         parser.exit(2, f"Benchmark stopped ({type(exc).__name__}). Check quota attestation, output, and service setup.\n")
     print(json.dumps(report, indent=2))
